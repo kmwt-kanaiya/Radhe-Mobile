@@ -548,85 +548,100 @@
 
     /* Print only the Bill */
 @media print {
-  @page {
-    size: 210mm 297mm;
-    margin: 10mm;
-  }
 
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
+@page {
 
-  html,
-  body {
-    width: 190mm !important;
-    height: auto !important;
-    overflow: visible !important;
-    display: block !important;
-    background: #ffffff !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
+size: A4 portrait;
+margin: 10mm;
+}
+  
+{
+-webkit-print-color-adjust: exact !important;
+print-color-adjust: exact !important;
+}
+    
+html,
+body {
+width: 100% !important;
+height: auto !important;
+min-height: 0 !important;
+max-height: none !important; /* Removes the 1-page cutoff */
+overflow: visible !important; /* Allows items past line 16 to print on page 2 */
+display: block !important;
+background: #ffffff !important;
+margin: 0 !important;
+padding: 0 !important;
+}
+    
+header,
+footer,
+.no-print,
+#priceTab,
+#priceTab * {
+display: none !important;
+}
 
-  header,
-  footer,
-  .no-print,
-  #priceTab {
-    display: none !important;
-  }
+#billTab {
+display: block !important;
+width: 100% !important;
+margin: 0 !important;
+padding: 0 !important;
+}
 
-  #billTab,
-  .main-wrap {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
+.main-wrap {
+display: block !important;
+max-width: 100% !important;
+margin: 0 !important;
+padding: 0 !important;
+}
+.card {
+box-shadow: none !important;
+border: none !important;
+border-radius: 0 !important;
+padding: 0 !important;
+margin: 0 !important;
+break-inside: auto !important;
+page-break-inside: auto !important;
+}
 
-  .card {
-    box-shadow: none !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
+.table-responsive {
+overflow: visible !important;
+border-radius: 4px !important;
+}
 
-  .table-responsive {
-    overflow: visible !important;
-  }
+table {
+width: 100% !important;
+font-size: 12px !important;
+border-collapse: collapse !important;
+}
+    
+thead {
+display: table-header-group; /* Repeats column headers on page 2 */
+}
 
-  table {
-    width: 100% !important;
-    table-layout: fixed !important;
-    word-wrap: break-word !important;
-    font-size: 12px !important;
-    border-collapse: collapse !important;
-  }
+tr {
+break-inside: avoid;
+page-break-inside: avoid; /* Keeps individual rows from splitting mid-line */
+}
 
-  thead {
-    display: table-header-group;
-  }
+th,
+td {
+padding: 6px 8px !important; /* Fits more items on page 1 */
+}
+    
+.totals-wrap {
+break-inside: avoid;
+page-break-inside: avoid;
+}
 
-  tr,
-  .totals-wrap {
-    break-inside: avoid;
-  }
+.totals-box {
+max-width: 260px !important;
+}
 
-  th,
-  td {
-    padding: 6px 8px !important;
-  }
-
-  .totals-box {
-    max-width: 260px !important;
-  }
-
-  .bill-footer {
-    margin-top: 12px !important;
-    padding-top: 8px !important;
-  }
+.bill-footer {
+margin-top: 12px !important;
+padding-top: 8px !important;
+}
 }
   </style>
 </head>
