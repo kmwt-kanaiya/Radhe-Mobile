@@ -560,14 +560,15 @@
 
   html,
   body {
-    width: 190mm; /* 210mm A4 width minus 20mm left/right margin */
+    width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    max-height: none !important;   /* Removes the 1-page cutoff */
+    overflow: visible !important;  /* Allows items past line 16 to print on page 2 */
     display: block !important;
     background: #ffffff !important;
-    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   header,
@@ -598,30 +599,47 @@
     border-radius: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
   }
 
   .table-responsive {
     overflow: visible !important;
-    border-radius: 6px !important;
+    border-radius: 4px !important;
   }
 
   table {
     width: 100% !important;
-    font-size: 13px !important;
+    font-size: 12px !important;
+    border-collapse: collapse !important;
+  }
+
+  thead {
+    display: table-header-group; /* Repeats column headers on page 2 */
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid; /* Keeps individual rows from splitting mid-line */
   }
 
   th,
   td {
-    padding: 8px 10px !important;
+    padding: 6px 8px !important; /* Fits more items on page 1 */
+  }
+
+  .totals-wrap {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .totals-box {
-    max-width: 280px !important;
+    max-width: 260px !important;
   }
 
   .bill-footer {
-    margin-top: 16px !important;
-    padding-top: 10px !important;
+    margin-top: 12px !important;
+    padding-top: 8px !important;
   }
 }
   </style>
