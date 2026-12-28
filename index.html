@@ -547,47 +547,67 @@
     }
 
     /* Print only the Bill */
- @media print {
+@media print {
   @page {
+    size: A4 portrait;
     margin: 0;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   html,
   body {
-    height: auto !important;
-    min-height: 0 !important;
+    width: 100%;
+    height: 100% !important;
+    max-height: 100vh !important;
+    overflow: hidden !important;
     display: block !important;
     background: #ffffff;
-    padding: 12px;
-    margin: 0;
-    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   header,
   footer,
   .no-print,
-  #priceTab {
+  #priceTab,
+  #priceTab * {
     display: none !important;
   }
 
   #billTab {
     display: block !important;
+    margin: 0 !important;
+    padding: 10mm !important;
   }
 
   .main-wrap {
     display: block !important;
-    padding: 0;
-    margin: 0;
-    max-width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
   }
 
   .card {
-    box-shadow: none;
-    border: none;
-    padding: 0;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
     margin: 0 !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .table-responsive {
+    overflow: visible !important;
+    border-radius: 0 !important;
+  }
+
+  .bill-footer {
+    margin-top: 12px !important;
+    padding-top: 8px !important;
   }
 }
   </style>
