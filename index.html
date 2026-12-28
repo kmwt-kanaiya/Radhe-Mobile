@@ -549,7 +549,7 @@
     /* Print only the Bill */
 @media print {
   @page {
-    size: A4 portrait;
+    size: 210mm 297mm;
     margin: 10mm;
   }
 
@@ -560,11 +560,9 @@
 
   html,
   body {
-    width: 100% !important;
+    width: 190mm !important;
     height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;   /* Removes the 1-page cutoff */
-    overflow: visible !important;  /* Allows items past line 16 to print on page 2 */
+    overflow: visible !important;
     display: block !important;
     background: #ffffff !important;
     margin: 0 !important;
@@ -574,20 +572,14 @@
   header,
   footer,
   .no-print,
-  #priceTab,
-  #priceTab * {
+  #priceTab {
     display: none !important;
   }
 
-  #billTab {
-    display: block !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
+  #billTab,
   .main-wrap {
     display: block !important;
+    width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -599,38 +591,32 @@
     border-radius: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
-    break-inside: auto !important;
-    page-break-inside: auto !important;
   }
 
   .table-responsive {
     overflow: visible !important;
-    border-radius: 4px !important;
   }
 
   table {
     width: 100% !important;
+    table-layout: fixed !important;
+    word-wrap: break-word !important;
     font-size: 12px !important;
     border-collapse: collapse !important;
   }
 
   thead {
-    display: table-header-group; /* Repeats column headers on page 2 */
+    display: table-header-group;
   }
 
-  tr {
+  tr,
+  .totals-wrap {
     break-inside: avoid;
-    page-break-inside: avoid; /* Keeps individual rows from splitting mid-line */
   }
 
   th,
   td {
-    padding: 6px 8px !important; /* Fits more items on page 1 */
-  }
-
-  .totals-wrap {
-    break-inside: avoid;
-    page-break-inside: avoid;
+    padding: 6px 8px !important;
   }
 
   .totals-box {
