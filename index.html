@@ -7,25 +7,27 @@
   <title>Radhe Mobile &amp; Accessories - Inventory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet">
   <style>
     :root {
-      --primary: #4338ca;
-      --primary-hover: #3730a3;
+      --primary: #3730a3;
+      --primary-hover: #312e81;
       --primary-light: #e0e7ff;
-      --accent: #0ea5e9;
-      --bg: #f8fafc;
+      --accent: #38bdf8;
+      --bg: #eef2f6;
       --card-bg: #ffffff;
       --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --border-focus: #818cf8;
-      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.04);
-      --radius-lg: 16px;
-      --radius-md: 10px;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --price-color: #047857;
+      --price-bg: #ecfdf5;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --shadow-sm: 0 2px 4px rgb(15 23 42 / 0.06);
+      --shadow-xl: 0 18px 32px -8px rgb(15 23 42 / 0.12), 0 4px 12px -4px rgb(15 23 42 / 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
       --radius-full: 9999px;
     }
 
@@ -38,70 +40,61 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 16px;
+      font-weight: 600;
       background-color: var(--bg);
       color: var(--text-main);
       display: flex;
       flex-direction: column;
       height: 100vh;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 2px solid var(--border-light);
       box-shadow: var(--shadow-sm);
       padding: 18px 24px;
       text-align: center;
       flex-shrink: 0;
     }
 
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: var(--radius-full);
-      margin-bottom: 6px;
-    }
-
     header h1 {
-      font-size: 30px;
+      font-size: 31px;
       font-weight: 800;
       color: var(--text-main);
       letter-spacing: -0.025em;
+      line-height: 1.2;
     }
 
     header p {
-      color: var(--text-muted);
-      font-size: 16px;
-      margin-top: 2px;
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 4px;
     }
 
     .scroll-container {
       flex: 1;
       overflow-y: auto;
-      padding: 30px 20px;
+      padding: 28px 20px;
       display: flex;
       justify-content: center;
     }
 
     .container {
       width: 100%;
-      max-width: 1020px;
+      max-width: 1060px;
       background: var(--card-bg);
-      padding: 30px;
+      padding: 28px;
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-xl);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border-light);
       height: fit-content;
     }
 
@@ -114,14 +107,14 @@
       background: #f1f5f9;
       padding: 16px;
       border-radius: var(--radius-md);
-      margin-bottom: 24px;
-      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      border: 1.5px solid var(--border);
     }
 
     .filter-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex: 1;
       min-width: 280px;
       flex-wrap: wrap;
@@ -138,36 +131,41 @@
       width: 100%;
       padding: 12px 16px;
       font-size: 16px;
+      font-weight: 700;
       font-family: inherit;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      background: white;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
       color: var(--text-main);
       outline: none;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]::placeholder {
+      color: #64748b;
+      font-weight: 600;
     }
 
     select {
       width: auto;
       cursor: pointer;
-      font-weight: 500;
     }
 
     input[type="text"]:focus,
     select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.15);
+      box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.16);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 20px;
+      padding: 12px 22px;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 800;
       font-family: inherit;
-      border-radius: 8px;
+      border-radius: 10px;
       border: none;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -175,20 +173,21 @@
     }
 
     .btn-reset {
-      background: white;
-      color: var(--text-muted);
-      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      border: 2px solid var(--border);
     }
 
     .btn-reset:hover {
-      background: #e2e8f0;
-      color: var(--text-main);
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
     }
 
     .table-responsive {
       overflow-x: auto;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       box-shadow: var(--shadow-sm);
     }
 
@@ -197,29 +196,39 @@
       border-collapse: collapse;
       text-align: left;
       font-size: 16.5px;
-      background: white;
+      background: #ffffff;
     }
 
     th {
-      background-color: #f8fafc;
-      color: var(--text-muted);
-      font-weight: 700;
+      background-color: #1e293b;
+      color: #f8fafc;
+      font-weight: 800;
       text-transform: uppercase;
-      font-size: 14px;
-      letter-spacing: 0.05em;
+      font-size: 13.5px;
+      letter-spacing: 0.06em;
       padding: 16px 22px;
-      border-bottom: 1.5px solid var(--border);
+      border-bottom: 2px solid #0f172a;
+      white-space: nowrap;
+    }
+
+    th:last-child,
+    td:last-child {
+      text-align: right;
     }
 
     td {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
+      padding: 16px 22px;
+      border-bottom: 1.5px solid var(--border-light);
       color: var(--text-main);
       vertical-align: middle;
     }
 
-    tbody tr:hover {
+    tbody tr:nth-child(even) {
       background-color: #f8fafc;
+    }
+
+    tbody tr:hover {
+      background-color: #eef2ff;
     }
 
     tbody tr:last-child td {
@@ -227,33 +236,42 @@
     }
 
     .product-title {
-      font-weight: 600;
+      font-weight: 700;
       font-size: 17px;
       color: var(--text-main);
+      letter-spacing: -0.01em;
     }
 
     .price-sell {
-      font-weight: 700;
-      color: #059669;
+      display: inline-block;
+      font-weight: 800;
+      color: var(--price-color);
+      background: var(--price-bg);
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid #a7f3d0;
       font-size: 18px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .badge {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: var(--radius-full);
-      font-size: 14px;
-      font-weight: 600;
-      background: #f1f5f9;
-      color: #475569;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary);
+      white-space: nowrap;
     }
 
     .empty-row {
-      text-align: center;
-      padding: 44px !important;
+      text-align: center !important;
+      padding: 48px !important;
       color: var(--text-muted);
       font-size: 17px;
-      font-weight: 500;
+      font-weight: 700;
     }
 
     footer {
@@ -261,17 +279,19 @@
       bottom: 0;
       z-index: 1000;
       background-color: #0f172a;
-      color: #94a3b8;
+      color: #cbd5e1;
       text-align: center;
-      padding: 18px 20px;
+      padding: 16px 20px;
       font-size: 15px;
-      border-top: 1px solid #1e293b;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      font-weight: 600;
+      border-top: 2px solid #1e293b;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.14);
       flex-shrink: 0;
     }
 
     footer strong {
-      color: #f8fafc;
+      color: #ffffff;
+      font-weight: 800;
     }
 
     .footer-links {
@@ -279,29 +299,34 @@
       justify-content: center;
       align-items: center;
       gap: 20px;
-      margin-top: 8px;
+      margin-top: 6px;
       flex-wrap: wrap;
     }
 
     .footer-links a {
       color: var(--accent);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 700;
     }
 
     .footer-links a:hover {
-      color: #38bdf8;
+      color: #7dd3fc;
       text-decoration: underline;
     }
 
     @media (max-width: 768px) {
+      .scroll-container {
+        padding: 14px 10px;
+      }
+
       .container {
-        padding: 18px;
+        padding: 16px;
       }
 
       .controls-bar {
         flex-direction: column;
         align-items: stretch;
+        padding: 12px;
       }
 
       .filter-group {
@@ -316,11 +341,16 @@
       }
 
       header h1 {
-        font-size: 24px;
+        font-size: 28px;
       }
 
       header p {
-        font-size: 14px;
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        padding: 12px 14px;
       }
 
       .product-title {
@@ -328,11 +358,13 @@
       }
 
       .price-sell {
-        font-size: 16.5px;
+        font-size: 16px;
+        padding: 4px 10px;
       }
 
       .badge {
-        font-size: 13px;
+        font-size: 12.5px;
+        padding: 4px 10px;
       }
     }
   </style>
@@ -342,7 +374,6 @@
 
   <header>
     <h1>Radhe Mobile And Accessories</h1>
-    <p>Retail Price List</p>
   </header>
 
   <div class="scroll-container">
@@ -408,371 +439,370 @@
     { "name": "Memory Card 64GB", "category": "Memory Card", "sellingPrice": 880 },
     { "name": "Memory Card 128GB", "category": "Memory Card", "sellingPrice": 1630 },
 
-  { "name": "NB-1 SPARK (6M-W)", "category": "Wireless Neckband", "sellingPrice": "48.0" },
-  { "name": "NB-1 DUAL POWER (6M-W)", "category": "Wireless Neckband", "sellingPrice": "54.0" },
-  { "name": "NB1 HARMONIC (6M-W)", "category": "Wireless Neckband", "sellingPrice": "41.0" },
-  { "name": "NB-1 PRIME BAND (6M-W)", "category": "Wireless Neckband", "sellingPrice": "67.0" },
-  { "name": "NB-1 PUNCH (40H) (6M-W)", "category": "Wireless Neckband", "sellingPrice": "60.0" },
-  { "name": "NB1 WEVAR (6M-W)", "category": "Wireless Neckband", "sellingPrice": "45.0" },
-  { "name": "NB-10 FLEXIPOWER (6M-W)", "category": "Wireless Neckband", "sellingPrice": "57.0" },
-  { "name": "NB-10 LUMINA {6M-W}", "category": "Wireless Neckband", "sellingPrice": "32.0" },
-  { "name": "NB-2 AMIGO (6M-W)", "category": "Wireless Neckband", "sellingPrice": "25.0" },
-  { "name": "NB-2 ELITEBAND (6M-W)", "category": "Wireless Neckband", "sellingPrice": "57.0" },
-  { "name": "NB2 HIPO (6M-W)", "category": "Wireless Neckband", "sellingPrice": "37.0" },
-  { "name": "NB-2 IMPACT {6M-W}", "category": "Wireless Neckband", "sellingPrice": "38.0" },
-  { "name": "NB2 POWER BAND (6M-W)", "category": "Wireless Neckband", "sellingPrice": "50.0" },
-  { "name": "NB-2 Smart ON (6M-W)", "category": "Wireless Neckband", "sellingPrice": "45.0" },
-  { "name": "NB-3 COLA (6M-W)", "category": "Wireless Neckband", "sellingPrice": "34.0" },
-  { "name": "NB-3 EVOBAND (6M-W)", "category": "Wireless Neckband", "sellingPrice": "33.0" },
-  { "name": "NB-4 MOFF (6M-W)", "category": "Wireless Neckband", "sellingPrice": "34.5" },
-  { "name": "NB-4 PERFECT (6M-W)", "category": "Wireless Neckband", "sellingPrice": "35.0" },
-  { "name": "NB-4 QUICK ALERT (6M-W)", "category": "Wireless Neckband", "sellingPrice": "46.0" },
-  { "name": "NB-4 ROCK (6M-W)", "category": "Wireless Neckband", "sellingPrice": "28.0" },
-  { "name": "NB-5 MOTION (6M-W)", "category": "Wireless Neckband", "sellingPrice": "40.0" },
-  { "name": "NB-5 SPORTX (6M-W)", "category": "Wireless Neckband", "sellingPrice": "28.0" },
-  { "name": "NB6 CLIMAX (6M-W)", "category": "Wireless Neckband", "sellingPrice": "39.0" },
-  { "name": "NB-6 ORABAND (6M-W)", "category": "Wireless Neckband", "sellingPrice": "32.5" },
-  { "name": "NB-6 ORACLE (6M-W)", "category": "Wireless Neckband", "sellingPrice": "37.0" },
-  { "name": "NB-6 PLAY (36H) (6M-W)", "category": "Wireless Neckband", "sellingPrice": "34.0" },
-  { "name": "NB-6 SONARBAND {6M-W}", "category": "Wireless Neckband", "sellingPrice": "39.5" },
-  { "name": "NB-7 VibeX (with bag)", "category": "Wireless Neckband", "sellingPrice": "45.5" },
-  { "name": "NB-7 DRAGON {6M-W}", "category": "Wireless Neckband", "sellingPrice": "32.0" },
-  { "name": "NB-7 PHANTOM {6M-W}", "category": "Wireless Neckband", "sellingPrice": "43.5" },
-  { "name": "NB-7 ULTIMATE {6M-W}", "category": "Wireless Neckband", "sellingPrice": "41.0" },
-  { "name": "NB-8 CHOICE {6M-W}", "category": "Wireless Neckband", "sellingPrice": "30.0" },
-  { "name": "NB-8 DELIGHT (6M-W)", "category": "Wireless Neckband", "sellingPrice": "40.0" },
-  { "name": "NB-8 SUPERNOVA {6M-W}", "category": "Wireless Neckband", "sellingPrice": "48.0" },
-  { "name": "NB8 FITBAND {6M-W}", "category": "Wireless Neckband", "sellingPrice": "40.0" },
-  { "name": "NB-9 RADIANT {6M-W}", "category": "Wireless Neckband", "sellingPrice": "37.0" },
-  { "name": "NB-9 SWORD (6M-W)", "category": "Wireless Neckband", "sellingPrice": "34.0" },
+    { "name": "NB-1 SPARK (6M-W)", "category": "Wireless Neckband", "sellingPrice": "48.0" },
+    { "name": "NB-1 DUAL POWER (6M-W)", "category": "Wireless Neckband", "sellingPrice": "54.0" },
+    { "name": "NB1 HARMONIC (6M-W)", "category": "Wireless Neckband", "sellingPrice": "41.0" },
+    { "name": "NB-1 PRIME BAND (6M-W)", "category": "Wireless Neckband", "sellingPrice": "67.0" },
+    { "name": "NB-1 PUNCH (40H) (6M-W)", "category": "Wireless Neckband", "sellingPrice": "60.0" },
+    { "name": "NB1 WEVAR (6M-W)", "category": "Wireless Neckband", "sellingPrice": "45.0" },
+    { "name": "NB-10 FLEXIPOWER (6M-W)", "category": "Wireless Neckband", "sellingPrice": "57.0" },
+    { "name": "NB-10 LUMINA {6M-W}", "category": "Wireless Neckband", "sellingPrice": "32.0" },
+    { "name": "NB-2 AMIGO (6M-W)", "category": "Wireless Neckband", "sellingPrice": "25.0" },
+    { "name": "NB-2 ELITEBAND (6M-W)", "category": "Wireless Neckband", "sellingPrice": "57.0" },
+    { "name": "NB2 HIPO (6M-W)", "category": "Wireless Neckband", "sellingPrice": "37.0" },
+    { "name": "NB-2 IMPACT {6M-W}", "category": "Wireless Neckband", "sellingPrice": "38.0" },
+    { "name": "NB2 POWER BAND (6M-W)", "category": "Wireless Neckband", "sellingPrice": "50.0" },
+    { "name": "NB-2 Smart ON (6M-W)", "category": "Wireless Neckband", "sellingPrice": "45.0" },
+    { "name": "NB-3 COLA (6M-W)", "category": "Wireless Neckband", "sellingPrice": "34.0" },
+    { "name": "NB-3 EVOBAND (6M-W)", "category": "Wireless Neckband", "sellingPrice": "33.0" },
+    { "name": "NB-4 MOFF (6M-W)", "category": "Wireless Neckband", "sellingPrice": "34.5" },
+    { "name": "NB-4 PERFECT (6M-W)", "category": "Wireless Neckband", "sellingPrice": "35.0" },
+    { "name": "NB-4 QUICK ALERT (6M-W)", "category": "Wireless Neckband", "sellingPrice": "46.0" },
+    { "name": "NB-4 ROCK (6M-W)", "category": "Wireless Neckband", "sellingPrice": "28.0" },
+    { "name": "NB-5 MOTION (6M-W)", "category": "Wireless Neckband", "sellingPrice": "40.0" },
+    { "name": "NB-5 SPORTX (6M-W)", "category": "Wireless Neckband", "sellingPrice": "28.0" },
+    { "name": "NB6 CLIMAX (6M-W)", "category": "Wireless Neckband", "sellingPrice": "39.0" },
+    { "name": "NB-6 ORABAND (6M-W)", "category": "Wireless Neckband", "sellingPrice": "32.5" },
+    { "name": "NB-6 ORACLE (6M-W)", "category": "Wireless Neckband", "sellingPrice": "37.0" },
+    { "name": "NB-6 PLAY (36H) (6M-W)", "category": "Wireless Neckband", "sellingPrice": "34.0" },
+    { "name": "NB-6 SONARBAND {6M-W}", "category": "Wireless Neckband", "sellingPrice": "39.5" },
+    { "name": "NB-7 VibeX (with bag)", "category": "Wireless Neckband", "sellingPrice": "45.5" },
+    { "name": "NB-7 DRAGON {6M-W}", "category": "Wireless Neckband", "sellingPrice": "32.0" },
+    { "name": "NB-7 PHANTOM {6M-W}", "category": "Wireless Neckband", "sellingPrice": "43.5" },
+    { "name": "NB-7 ULTIMATE {6M-W}", "category": "Wireless Neckband", "sellingPrice": "41.0" },
+    { "name": "NB-8 CHOICE {6M-W}", "category": "Wireless Neckband", "sellingPrice": "30.0" },
+    { "name": "NB-8 DELIGHT (6M-W)", "category": "Wireless Neckband", "sellingPrice": "40.0" },
+    { "name": "NB-8 SUPERNOVA {6M-W}", "category": "Wireless Neckband", "sellingPrice": "48.0" },
+    { "name": "NB8 FITBAND {6M-W}", "category": "Wireless Neckband", "sellingPrice": "40.0" },
+    { "name": "NB-9 RADIANT {6M-W}", "category": "Wireless Neckband", "sellingPrice": "37.0" },
+    { "name": "NB-9 SWORD (6M-W)", "category": "Wireless Neckband", "sellingPrice": "34.0" },
 
-  { "name": "NB2 CANDY", "category": "Economy Series Neckband", "sellingPrice": "13.0" },
-  { "name": "NB2 AMAZING", "category": "Economy Series Neckband", "sellingPrice": "13.0" },
-  { "name": "NB-5 FLAME", "category": "Economy Series Neckband", "sellingPrice": "16.0" },
-  { "name": "NB-9 CLASSIC-1", "category": "Economy Series Neckband", "sellingPrice": "16.0" },
-  { "name": "NB-8 CLASSIC-2", "category": "Economy Series Neckband", "sellingPrice": "16.0" },
+    { "name": "NB2 CANDY", "category": "Economy Series Neckband", "sellingPrice": "13.0" },
+    { "name": "NB2 AMAZING", "category": "Economy Series Neckband", "sellingPrice": "13.0" },
+    { "name": "NB-5 FLAME", "category": "Economy Series Neckband", "sellingPrice": "16.0" },
+    { "name": "NB-9 CLASSIC-1", "category": "Economy Series Neckband", "sellingPrice": "16.0" },
+    { "name": "NB-8 CLASSIC-2", "category": "Economy Series Neckband", "sellingPrice": "16.0" },
 
-  { "name": "NB-1 BandOne", "category": "Smart Series", "sellingPrice": "11.2" },
-  { "name": "NB-2 BandTwo", "category": "Smart Series", "sellingPrice": "11.2" },
-  { "name": "NB-5 OMNIPODS (NO-W)", "category": "Smart Series", "sellingPrice": "36.0" },
-  { "name": "NB-9 SWEETPODS (NO-W)", "category": "Smart Series", "sellingPrice": "32.0" },
-  { "name": "CR-13", "category": "Smart Series", "sellingPrice": "3.0" },
-  { "name": "CC-14 MICRO", "category": "Smart Series", "sellingPrice": "2.4" },
-  { "name": "CC-14 TYPE-C", "category": "Smart Series", "sellingPrice": "2.8" },
-  { "name": "CR CH-88 TYPE-C", "category": "Smart Series", "sellingPrice": "9.0" },
-  { "name": "CR CH-88 MICRO", "category": "Smart Series", "sellingPrice": "8.5" },
-  { "name": "CR CH-90 (TRAVEL CHARGER)", "category": "Smart Series", "sellingPrice": "50.0" },
+    { "name": "NB-1 BandOne", "category": "Smart Series", "sellingPrice": "11.2" },
+    { "name": "NB-2 BandTwo", "category": "Smart Series", "sellingPrice": "11.2" },
+    { "name": "NB-5 OMNIPODS (NO-W)", "category": "Smart Series", "sellingPrice": "36.0" },
+    { "name": "NB-9 SWEETPODS (NO-W)", "category": "Smart Series", "sellingPrice": "32.0" },
+    { "name": "CR-13", "category": "Smart Series", "sellingPrice": "3.0" },
+    { "name": "CC-14 MICRO", "category": "Smart Series", "sellingPrice": "2.4" },
+    { "name": "CC-14 TYPE-C", "category": "Smart Series", "sellingPrice": "2.8" },
+    { "name": "CR CH-88 TYPE-C", "category": "Smart Series", "sellingPrice": "9.0" },
+    { "name": "CR CH-88 MICRO", "category": "Smart Series", "sellingPrice": "8.5" },
+    { "name": "CR CH-90 (TRAVEL CHARGER)", "category": "Smart Series", "sellingPrice": "50.0" },
 
-  { "name": "NB1 DOT BUDS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "41.0" },
-  { "name": "NB1 FABPODS (6M W)", "category": "Wireless Airbuds", "sellingPrice": "58.0" },
-  { "name": "NB-1 GAMEPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "58.0" },
-  { "name": "NB-1 LUNARPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "52.5" },
-  { "name": "NB1 MATE PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "58.0" },
-  { "name": "NB1 MORE PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "56.0" },
-  { "name": "NB-1 TENPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "45.0" },
-  { "name": "NB-1 LIVE PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "50.0" },
-  { "name": "NB-1 SNOWPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "45.0" },
-  { "name": "NB-10 DISCPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "57.5" },
-  { "name": "NB-10 G1PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "66.0" },
-  { "name": "NB-2 CROWNPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "60.0" },
-  { "name": "NB2 HITPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "59.0" },
-  { "name": "NB-3 CUBEPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "59.0" },
-  { "name": "NB-3 GLOBEPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "59.0" },
-  { "name": "NB-4 URBANPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "53.0" },
-  { "name": "NB-4 HAPPY PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "48.0" },
-  { "name": "NB5 FIREPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "48.0" },
-  { "name": "NB-5 X1POSD (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "60.0" },
-  { "name": "NB6 MARSPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "69.0" },
-  { "name": "NB-6 MY PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "65.0" },
-  { "name": "NB-6 MY-PODS (6M-W) Black", "category": "Wireless Airbuds", "sellingPrice": "65.0" },
-  { "name": "NB-6 RING PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "53.0" },
-  { "name": "NB-6 STONEPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "58.0" },
-  { "name": "NB-7 DEWPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "54.0" },
-  { "name": "NB-7 TINY PODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "48.0" },
-  { "name": "NB-7 FITPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "50.0" },
-  { "name": "NB8 SWIPE PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "60.0" },
-  { "name": "NB-8 TRACKPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "60.0" },
-  { "name": "NB-8 LUX PODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "59.0" },
-  { "name": "NB-9 CIRCLEPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "68.0" },
-  { "name": "NB-9 DUALPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "92.0" },
-  { "name": "NB-9 Hi5 PODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "49.0" },
-  { "name": "NB-9 GEOPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "47.0" },
+    { "name": "NB1 DOT BUDS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "41.0" },
+    { "name": "NB1 FABPODS (6M W)", "category": "Wireless Airbuds", "sellingPrice": "58.0" },
+    { "name": "NB-1 GAMEPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "58.0" },
+    { "name": "NB-1 LUNARPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "52.5" },
+    { "name": "NB1 MATE PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "58.0" },
+    { "name": "NB1 MORE PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "56.0" },
+    { "name": "NB-1 TENPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "45.0" },
+    { "name": "NB-1 LIVE PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "50.0" },
+    { "name": "NB-1 SNOWPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "45.0" },
+    { "name": "NB-10 DISCPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "57.5" },
+    { "name": "NB-10 G1PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "66.0" },
+    { "name": "NB-2 CROWNPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "60.0" },
+    { "name": "NB2 HITPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "59.0" },
+    { "name": "NB-3 CUBEPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "59.0" },
+    { "name": "NB-3 GLOBEPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "59.0" },
+    { "name": "NB-4 URBANPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "53.0" },
+    { "name": "NB-4 HAPPY PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "48.0" },
+    { "name": "NB5 FIREPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "48.0" },
+    { "name": "NB-5 X1POSD (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "60.0" },
+    { "name": "NB6 MARSPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "69.0" },
+    { "name": "NB-6 MY PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "65.0" },
+    { "name": "NB-6 MY-PODS (6M-W) Black", "category": "Wireless Airbuds", "sellingPrice": "65.0" },
+    { "name": "NB-6 RING PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "53.0" },
+    { "name": "NB-6 STONEPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "58.0" },
+    { "name": "NB-7 DEWPODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "54.0" },
+    { "name": "NB-7 TINY PODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "48.0" },
+    { "name": "NB-7 FITPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "50.0" },
+    { "name": "NB8 SWIPE PODS (6M-W)", "category": "Wireless Airbuds", "sellingPrice": "60.0" },
+    { "name": "NB-8 TRACKPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "60.0" },
+    { "name": "NB-8 LUX PODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "59.0" },
+    { "name": "NB-9 CIRCLEPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "68.0" },
+    { "name": "NB-9 DUALPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "92.0" },
+    { "name": "NB-9 Hi5 PODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "49.0" },
+    { "name": "NB-9 GEOPODS {6M-W}", "category": "Wireless Airbuds", "sellingPrice": "47.0" },
 
-  { "name": "CR-105", "category": "Handsfree (Box Pack)", "sellingPrice": "5.5" },
-  { "name": "CR-106", "category": "Handsfree (Box Pack)", "sellingPrice": "5.5" },
-  { "name": "CR-110", "category": "Handsfree (Box Pack)", "sellingPrice": "6.0" },
-  { "name": "CR-116", "category": "Handsfree (Box Pack)", "sellingPrice": "4.6" },
-  { "name": "CR-120", "category": "Handsfree (Box Pack)", "sellingPrice": "14.0" },
-  { "name": "CR-121", "category": "Handsfree (Box Pack)", "sellingPrice": "15.0" },
-  { "name": "CR-122", "category": "Handsfree (Box Pack)", "sellingPrice": "6.0" },
-  { "name": "CR-125", "category": "Handsfree (Box Pack)", "sellingPrice": "6.0" },
-  { "name": "CR-126", "category": "Handsfree (Box Pack)", "sellingPrice": "13.5" },
-  { "name": "CR-127", "category": "Handsfree (Box Pack)", "sellingPrice": "17.5" },
-  { "name": "CR-128", "category": "Handsfree (Box Pack)", "sellingPrice": "11.5" },
-  { "name": "CR-129", "category": "Handsfree (Box Pack)", "sellingPrice": "11.0" },
-  { "name": "CR-130", "category": "Handsfree (Box Pack)", "sellingPrice": "7.5" },
-  { "name": "CR-132", "category": "Handsfree (Box Pack)", "sellingPrice": "7.5" },
-  { "name": "CR-135", "category": "Handsfree (Box Pack)", "sellingPrice": "6.0" },
-  { "name": "CR-140", "category": "Handsfree (Box Pack)", "sellingPrice": "11.5" },
-  { "name": "CR-C10", "category": "Handsfree (Box Pack)", "sellingPrice": "5.6" },
-  { "name": "CR-C12", "category": "Handsfree (Box Pack)", "sellingPrice": "12.5" },
-  { "name": "CR-C8", "category": "Handsfree (Box Pack)", "sellingPrice": "12.5" },
-  { "name": "CR-C9", "category": "Handsfree (Box Pack)", "sellingPrice": "115" },
+    { "name": "CR-105", "category": "Handsfree (Box Pack)", "sellingPrice": "5.5" },
+    { "name": "CR-106", "category": "Handsfree (Box Pack)", "sellingPrice": "5.5" },
+    { "name": "CR-110", "category": "Handsfree (Box Pack)", "sellingPrice": "6.0" },
+    { "name": "CR-116", "category": "Handsfree (Box Pack)", "sellingPrice": "4.6" },
+    { "name": "CR-120", "category": "Handsfree (Box Pack)", "sellingPrice": "14.0" },
+    { "name": "CR-121", "category": "Handsfree (Box Pack)", "sellingPrice": "15.0" },
+    { "name": "CR-122", "category": "Handsfree (Box Pack)", "sellingPrice": "6.0" },
+    { "name": "CR-125", "category": "Handsfree (Box Pack)", "sellingPrice": "6.0" },
+    { "name": "CR-126", "category": "Handsfree (Box Pack)", "sellingPrice": "13.5" },
+    { "name": "CR-127", "category": "Handsfree (Box Pack)", "sellingPrice": "17.5" },
+    { "name": "CR-128", "category": "Handsfree (Box Pack)", "sellingPrice": "11.5" },
+    { "name": "CR-129", "category": "Handsfree (Box Pack)", "sellingPrice": "11.0" },
+    { "name": "CR-130", "category": "Handsfree (Box Pack)", "sellingPrice": "7.5" },
+    { "name": "CR-132", "category": "Handsfree (Box Pack)", "sellingPrice": "7.5" },
+    { "name": "CR-135", "category": "Handsfree (Box Pack)", "sellingPrice": "6.0" },
+    { "name": "CR-140", "category": "Handsfree (Box Pack)", "sellingPrice": "11.5" },
+    { "name": "CR-C10", "category": "Handsfree (Box Pack)", "sellingPrice": "5.6" },
+    { "name": "CR-C12", "category": "Handsfree (Box Pack)", "sellingPrice": "12.5" },
+    { "name": "CR-C8", "category": "Handsfree (Box Pack)", "sellingPrice": "12.5" },
+    { "name": "CR-C9", "category": "Handsfree (Box Pack)", "sellingPrice": "115" },
 
-  { "name": "RAINBOW", "category": "Handsfree (Polly Pack)", "sellingPrice": "34" },
-  { "name": "CR-01", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.3" },
-  { "name": "CR-02", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.2" },
-  { "name": "CR-03", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.2" },
-  { "name": "CR-04", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.2" },
-  { "name": "CR-06", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.0" },
-  { "name": "CR-07", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.5" },
-  { "name": "CR-09", "category": "Handsfree (Polly Pack)", "sellingPrice": "4.5" },
-  { "name": "CR-10", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.0" },
-  { "name": "CR-14", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.0" },
-  { "name": "CR-16", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.2" },
-  { "name": "CR-20", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.3" },
-  { "name": "CR-21", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.0" },
-  { "name": "CR-22", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.0" },
-  { "name": "CR-23", "category": "Handsfree (Polly Pack)", "sellingPrice": "30" },
-  { "name": "CR-26", "category": "Handsfree (Polly Pack)", "sellingPrice": "35" },
-  { "name": "CR-27", "category": "Handsfree (Polly Pack)", "sellingPrice": "78" },
-  { "name": "CR-28", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.4" },
+    { "name": "RAINBOW", "category": "Handsfree (Polly Pack)", "sellingPrice": "34" },
+    { "name": "CR-01", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.3" },
+    { "name": "CR-02", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.2" },
+    { "name": "CR-03", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.2" },
+    { "name": "CR-04", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.2" },
+    { "name": "CR-06", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.0" },
+    { "name": "CR-07", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.5" },
+    { "name": "CR-09", "category": "Handsfree (Polly Pack)", "sellingPrice": "4.5" },
+    { "name": "CR-10", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.0" },
+    { "name": "CR-14", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.0" },
+    { "name": "CR-16", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.2" },
+    { "name": "CR-20", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.3" },
+    { "name": "CR-21", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.0" },
+    { "name": "CR-22", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.0" },
+    { "name": "CR-23", "category": "Handsfree (Polly Pack)", "sellingPrice": "30" },
+    { "name": "CR-26", "category": "Handsfree (Polly Pack)", "sellingPrice": "35" },
+    { "name": "CR-27", "category": "Handsfree (Polly Pack)", "sellingPrice": "78" },
+    { "name": "CR-28", "category": "Handsfree (Polly Pack)", "sellingPrice": "3.4" },
 
-  { "name": "SP-10 MONOBAR", "category": "Wireless Speaker", "sellingPrice": "51.0" },
-  { "name": "SP-1 GLADIATOR", "category": "Wireless Speaker", "sellingPrice": "120.0" },
-  { "name": "SP-1 TORCH", "category": "Wireless Speaker", "sellingPrice": "26.0" },
-  { "name": "SP-1 SPECTRUM", "category": "Wireless Speaker", "sellingPrice": "44.0" },
-  { "name": "SP-1 SONIC BASE", "category": "Wireless Speaker", "sellingPrice": "28.0" },
-  { "name": "SP-2 CITIZEN", "category": "Wireless Speaker", "sellingPrice": "25.0" },
-  { "name": "SP-2 MINI TV", "category": "Wireless Speaker", "sellingPrice": "28.0" },
-  { "name": "SP-2 VELOCITY", "category": "Wireless Speaker", "sellingPrice": "28.0" },
-  { "name": "SP-2 RELOAD", "category": "Wireless Speaker", "sellingPrice": "25.0" },
-  { "name": "SP-2 SKYTUNE", "category": "Wireless Speaker", "sellingPrice": "27.5" },
-  { "name": "SP-2 ORION", "category": "Wireless Speaker", "sellingPrice": "34.0" },
-  { "name": "SP-3 CoreX", "category": "Wireless Speaker", "sellingPrice": "53.0" },
-  { "name": "SP-4 GRIP (5H)", "category": "Wireless Speaker", "sellingPrice": "49.0" },
-  { "name": "SP-4 STONIX", "category": "Wireless Speaker", "sellingPrice": "23.5" },
-  { "name": "SP-5 MUSIC-360", "category": "Wireless Speaker", "sellingPrice": "36.0" },
-  { "name": "SP-6 NEXUSBAR", "category": "Wireless Speaker", "sellingPrice": "54.0" },
-  { "name": "SP-7 ECHOBAR", "category": "Wireless Speaker", "sellingPrice": "53.0" },
-  { "name": "SP-7 TREATREBAR", "category": "Wireless Speaker", "sellingPrice": "55.0" },
-  { "name": "SP-8 STAR LIGHT", "category": "Wireless Speaker", "sellingPrice": "54.0" },
-  { "name": "SP-8 10 ON 10", "category": "Wireless Speaker", "sellingPrice": "32.0" },
-  { "name": "SP-9 BATTLEBAR", "category": "Wireless Speaker", "sellingPrice": "54.0" },
-  { "name": "SP-9 NITRO BEAT", "category": "Wireless Speaker", "sellingPrice": "31.0" },
-  { "name": "SP-BLOCK BUSTER", "category": "Wireless Speaker", "sellingPrice": "280.0" },
-  { "name": "SP-SOUND KING", "category": "Wireless Speaker", "sellingPrice": "115.0" },
-  { "name": "TURBO (10000W)", "category": "Wireless Speaker", "sellingPrice": "265.0" },
-  { "name": "SP-360 TOWER", "category": "Wireless Speaker", "sellingPrice": "340.0" },
-  { "name": "SP ROCKY TOWER", "category": "Wireless Speaker", "sellingPrice": "255.0" },
+    { "name": "SP-10 MONOBAR", "category": "Wireless Speaker", "sellingPrice": "51.0" },
+    { "name": "SP-1 GLADIATOR", "category": "Wireless Speaker", "sellingPrice": "120.0" },
+    { "name": "SP-1 TORCH", "category": "Wireless Speaker", "sellingPrice": "26.0" },
+    { "name": "SP-1 SPECTRUM", "category": "Wireless Speaker", "sellingPrice": "44.0" },
+    { "name": "SP-1 SONIC BASE", "category": "Wireless Speaker", "sellingPrice": "28.0" },
+    { "name": "SP-2 CITIZEN", "category": "Wireless Speaker", "sellingPrice": "25.0" },
+    { "name": "SP-2 MINI TV", "category": "Wireless Speaker", "sellingPrice": "28.0" },
+    { "name": "SP-2 VELOCITY", "category": "Wireless Speaker", "sellingPrice": "28.0" },
+    { "name": "SP-2 RELOAD", "category": "Wireless Speaker", "sellingPrice": "25.0" },
+    { "name": "SP-2 SKYTUNE", "category": "Wireless Speaker", "sellingPrice": "27.5" },
+    { "name": "SP-2 ORION", "category": "Wireless Speaker", "sellingPrice": "34.0" },
+    { "name": "SP-3 CoreX", "category": "Wireless Speaker", "sellingPrice": "53.0" },
+    { "name": "SP-4 GRIP (5H)", "category": "Wireless Speaker", "sellingPrice": "49.0" },
+    { "name": "SP-4 STONIX", "category": "Wireless Speaker", "sellingPrice": "23.5" },
+    { "name": "SP-5 MUSIC-360", "category": "Wireless Speaker", "sellingPrice": "36.0" },
+    { "name": "SP-6 NEXUSBAR", "category": "Wireless Speaker", "sellingPrice": "54.0" },
+    { "name": "SP-7 ECHOBAR", "category": "Wireless Speaker", "sellingPrice": "53.0" },
+    { "name": "SP-7 TREATREBAR", "category": "Wireless Speaker", "sellingPrice": "55.0" },
+    { "name": "SP-8 STAR LIGHT", "category": "Wireless Speaker", "sellingPrice": "54.0" },
+    { "name": "SP-8 10 ON 10", "category": "Wireless Speaker", "sellingPrice": "32.0" },
+    { "name": "SP-9 BATTLEBAR", "category": "Wireless Speaker", "sellingPrice": "54.0" },
+    { "name": "SP-9 NITRO BEAT", "category": "Wireless Speaker", "sellingPrice": "31.0" },
+    { "name": "SP-BLOCK BUSTER", "category": "Wireless Speaker", "sellingPrice": "280.0" },
+    { "name": "SP-SOUND KING", "category": "Wireless Speaker", "sellingPrice": "115.0" },
+    { "name": "TURBO (10000W)", "category": "Wireless Speaker", "sellingPrice": "265.0" },
+    { "name": "SP-360 TOWER", "category": "Wireless Speaker", "sellingPrice": "340.0" },
+    { "name": "SP ROCKY TOWER", "category": "Wireless Speaker", "sellingPrice": "255.0" },
 
-  { "name": "CR CC-25 (MICRO) (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "4.5" },
-  { "name": "CR CC-25 (TYPE-C) (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "5.6" },
-  { "name": "CR CC-25 (IPHONE) (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "6.5" },
-  { "name": "CR CC-45 (TYPE-C) (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "9.5" },
-  { "name": "CR CC-65 (TYPE-C)", "category": "USB Cable (Box Pack)", "sellingPrice": "14.0" },
-  { "name": "CM-11 (3IN1)", "category": "USB Cable (Box Pack)", "sellingPrice": "14.0" },
-  { "name": "CR CM-15 (IPH-5G 3.4A (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "10.5" },
-  { "name": "CM-17 TYPEC -{20W}", "category": "USB Cable (Box Pack)", "sellingPrice": "9.5" },
-  { "name": "CC-202 MICRO 3.1A (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "7.0" },
-  { "name": "CC-202 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "8.0" },
-  { "name": "CR-C21 {20W}", "category": "USB Cable (Box Pack)", "sellingPrice": "12.0" },
-  { "name": "CR-C2C PD {20W}", "category": "USB Cable (Box Pack)", "sellingPrice": "9.5" },
-  { "name": "CS-22 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "10.0" },
-  { "name": "CS-22 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "11.0" },
-  { "name": "CS-22 IPHONE", "category": "USB Cable (Box Pack)", "sellingPrice": "12.0" },
-  { "name": "CM-30 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "5.0" },
-  { "name": "CM-30 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "6.0" },
-  { "name": "CM-30 IPHONE", "category": "USB Cable (Box Pack)", "sellingPrice": "7.0" },
-  { "name": "CC-43 (3IN1)", "category": "USB Cable (Box Pack)", "sellingPrice": "14.5" },
-  { "name": "CC-44 (3IN1)", "category": "USB Cable (Box Pack)", "sellingPrice": "14.0" },
-  { "name": "CM-20 (2IN1)", "category": "USB Cable (Box Pack)", "sellingPrice": "19.0" },
-  { "name": "CR CC-17 {C2C}", "category": "USB Cable (Box Pack)", "sellingPrice": "9.5" },
-  { "name": "CR CC-21 {C2C}", "category": "USB Cable (Box Pack)", "sellingPrice": "10.0" },
-  { "name": "CR CC-20 {C2C}", "category": "USB Cable (Box Pack)", "sellingPrice": "6.5" },
-  { "name": "CR CC-22 {C21}", "category": "USB Cable (Box Pack)", "sellingPrice": "12.5" },
-  { "name": "CR CC-23 {C2C}", "category": "USB Cable (Box Pack)", "sellingPrice": "9.0" },
-  { "name": "CR CC-24 C21", "category": "USB Cable (Box Pack)", "sellingPrice": "10.0" },
-  { "name": "CR CC-26 {C21}", "category": "USB Cable (Box Pack)", "sellingPrice": "11.5" },
-  { "name": "CC-888 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "4.5" },
-  { "name": "CC-888 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "5.5" },
-  { "name": "CM-31 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "7.5" },
-  { "name": "CM-31 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "7.0" },
-  { "name": "CM-32 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "6.0" },
-  { "name": "CM-32 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "6.5" },
-  { "name": "CM-34 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "2.5" },
-  { "name": "CM-34 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "3.0" },
-  { "name": "CM-35 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "7.3" },
-  { "name": "CM-35 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "7.8" },
-  { "name": "CM-35 IPHONE", "category": "USB Cable (Box Pack)", "sellingPrice": "8.0" },
-  { "name": "CM-36 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "9.5" },
-  { "name": "CM-36 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "10.0" },
-  { "name": "CM-37 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "7.5" },
-  { "name": "CM-37 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "8.0" },
-  { "name": "CM-37 {C2C}", "category": "USB Cable (Box Pack)", "sellingPrice": "10.0" },
-  { "name": "CM-37 {C21}", "category": "USB Cable (Box Pack)", "sellingPrice": "12.0" },
-  { "name": "CM-38 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "6.5" },
-  { "name": "CM-38 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "7.0" },
-  { "name": "CM-38 IPHONE", "category": "USB Cable (Box Pack)", "sellingPrice": "8.0" },
-  { "name": "CM-42 C2C", "category": "USB Cable (Box Pack)", "sellingPrice": "19.0" },
-  { "name": "CM-46 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "16.0" },
-  { "name": "CM-46 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "16.5" },
-  { "name": "CM-50 TYPE-C (3IN1)", "category": "USB Cable (Box Pack)", "sellingPrice": "27.5" },
+    { "name": "CR CC-25 (MICRO) (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "4.5" },
+    { "name": "CR CC-25 (TYPE-C) (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "5.6" },
+    { "name": "CR CC-25 (IPHONE) (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "6.5" },
+    { "name": "CR CC-45 (TYPE-C) (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "9.5" },
+    { "name": "CR CC-65 (TYPE-C)", "category": "USB Cable (Box Pack)", "sellingPrice": "14.0" },
+    { "name": "CM-11 (3IN1)", "category": "USB Cable (Box Pack)", "sellingPrice": "14.0" },
+    { "name": "CR CM-15 (IPH-5G 3.4A (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "10.5" },
+    { "name": "CM-17 TYPEC -{20W}", "category": "USB Cable (Box Pack)", "sellingPrice": "9.5" },
+    { "name": "CC-202 MICRO 3.1A (W)", "category": "USB Cable (Box Pack)", "sellingPrice": "7.0" },
+    { "name": "CC-202 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "8.0" },
+    { "name": "CR-C21 {20W}", "category": "USB Cable (Box Pack)", "sellingPrice": "12.0" },
+    { "name": "CR-C2C PD {20W}", "category": "USB Cable (Box Pack)", "sellingPrice": "9.5" },
+    { "name": "CS-22 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "10.0" },
+    { "name": "CS-22 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "11.0" },
+    { "name": "CS-22 IPHONE", "category": "USB Cable (Box Pack)", "sellingPrice": "12.0" },
+    { "name": "CM-30 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "5.0" },
+    { "name": "CM-30 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "6.0" },
+    { "name": "CM-30 IPHONE", "category": "USB Cable (Box Pack)", "sellingPrice": "7.0" },
+    { "name": "CC-43 (3IN1)", "category": "USB Cable (Box Pack)", "sellingPrice": "14.5" },
+    { "name": "CC-44 (3IN1)", "category": "USB Cable (Box Pack)", "sellingPrice": "14.0" },
+    { "name": "CM-20 (2IN1)", "category": "USB Cable (Box Pack)", "sellingPrice": "19.0" },
+    { "name": "CR CC-17 {C2C}", "category": "USB Cable (Box Pack)", "sellingPrice": "9.5" },
+    { "name": "CR CC-21 {C2C}", "category": "USB Cable (Box Pack)", "sellingPrice": "10.0" },
+    { "name": "CR CC-20 {C2C}", "category": "USB Cable (Box Pack)", "sellingPrice": "6.5" },
+    { "name": "CR CC-22 {C21}", "category": "USB Cable (Box Pack)", "sellingPrice": "12.5" },
+    { "name": "CR CC-23 {C2C}", "category": "USB Cable (Box Pack)", "sellingPrice": "9.0" },
+    { "name": "CR CC-24 C21", "category": "USB Cable (Box Pack)", "sellingPrice": "10.0" },
+    { "name": "CR CC-26 {C21}", "category": "USB Cable (Box Pack)", "sellingPrice": "11.5" },
+    { "name": "CC-888 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "4.5" },
+    { "name": "CC-888 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "5.5" },
+    { "name": "CM-31 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "7.5" },
+    { "name": "CM-31 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "7.0" },
+    { "name": "CM-32 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "6.0" },
+    { "name": "CM-32 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "6.5" },
+    { "name": "CM-34 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "2.5" },
+    { "name": "CM-34 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "3.0" },
+    { "name": "CM-35 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "7.3" },
+    { "name": "CM-35 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "7.8" },
+    { "name": "CM-35 IPHONE", "category": "USB Cable (Box Pack)", "sellingPrice": "8.0" },
+    { "name": "CM-36 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "9.5" },
+    { "name": "CM-36 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "10.0" },
+    { "name": "CM-37 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "7.5" },
+    { "name": "CM-37 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "8.0" },
+    { "name": "CM-37 {C2C}", "category": "USB Cable (Box Pack)", "sellingPrice": "10.0" },
+    { "name": "CM-37 {C21}", "category": "USB Cable (Box Pack)", "sellingPrice": "12.0" },
+    { "name": "CM-38 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "6.5" },
+    { "name": "CM-38 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "7.0" },
+    { "name": "CM-38 IPHONE", "category": "USB Cable (Box Pack)", "sellingPrice": "8.0" },
+    { "name": "CM-42 C2C", "category": "USB Cable (Box Pack)", "sellingPrice": "19.0" },
+    { "name": "CM-46 MICRO", "category": "USB Cable (Box Pack)", "sellingPrice": "16.0" },
+    { "name": "CM-46 TYPE-C", "category": "USB Cable (Box Pack)", "sellingPrice": "16.5" },
+    { "name": "CM-50 TYPE-C (3IN1)", "category": "USB Cable (Box Pack)", "sellingPrice": "27.5" },
 
-  { "name": "CR-PC1 (MICRO)", "category": "Power Bank Cable", "sellingPrice": "1.9" },
-  { "name": "CR-PC2 (TYPE-C)", "category": "Power Bank Cable", "sellingPrice": "2.4" },
-  { "name": "CR-PC3 (IPHONE)", "category": "Power Bank Cable", "sellingPrice": "2.7" },
+    { "name": "CR-PC1 (MICRO)", "category": "Power Bank Cable", "sellingPrice": "1.9" },
+    { "name": "CR-PC2 (TYPE-C)", "category": "Power Bank Cable", "sellingPrice": "2.4" },
+    { "name": "CR-PC3 (IPHONE)", "category": "Power Bank Cable", "sellingPrice": "2.7" },
 
-  { "name": "CH-71", "category": "Travel Adapter", "sellingPrice": "28.0" },
-  { "name": "CH-81", "category": "Travel Adapter", "sellingPrice": "21.5" },
+    { "name": "CH-71", "category": "Travel Adapter", "sellingPrice": "28.0" },
+    { "name": "CH-81", "category": "Travel Adapter", "sellingPrice": "21.5" },
 
-  { "name": "CR CH-35 MICRO", "category": "Travel Charger", "sellingPrice": "10.0" },
-  { "name": "CR CH-36 SWIFT MICRO", "category": "Travel Charger", "sellingPrice": "13.0" },
-  { "name": "CR CH-36 SWIFT TYPE-C", "category": "Travel Charger", "sellingPrice": "14.0" },
-  { "name": "CR CH-38 ZING MICRO", "category": "Travel Charger", "sellingPrice": "15.0" },
-  { "name": "CR CH-38 ZING TYPE-C", "category": "Travel Charger", "sellingPrice": "16.0" },
-  { "name": "CR CH-38 NEO-17 MICRO", "category": "Travel Charger", "sellingPrice": "15.0" },
-  { "name": "CR CH-38 NEO-17 TYPE-C", "category": "Travel Charger", "sellingPrice": "16.0" },
-  { "name": "CR CH-65 MICRO", "category": "Travel Charger", "sellingPrice": "6.0" },
-  { "name": "CR CH-70 NEWTO TYPE-C", "category": "Travel Charger", "sellingPrice": "22.5" },
-  { "name": "CR CH-72 TYPE-C", "category": "Travel Charger", "sellingPrice": "32.0" },
-  { "name": "CR CH-74 TYPE-C", "category": "Travel Charger", "sellingPrice": "40.0" },
-  { "name": "CR CH-75 FLEXIMO TYPE-C", "category": "Travel Charger", "sellingPrice": "36.0" },
-  { "name": "CR CH-80 TYPE-C", "category": "Travel Charger", "sellingPrice": "37.0" },
-  { "name": "CR CH-82 C2C", "category": "Travel Charger", "sellingPrice": "29.0" },
-  { "name": "CR CH-82 C21", "category": "Travel Charger", "sellingPrice": "31.0" },
-  { "name": "CR CH-85 TYPE-C TURBO FLASH", "category": "Travel Charger", "sellingPrice": "26.0" },
-  { "name": "CR CH-95 JIO", "category": "Travel Charger", "sellingPrice": "5.0" },
-  { "name": "CH-101", "category": "Travel Charger", "sellingPrice": "5.0" },
-  { "name": "CH-105 TYPE-C", "category": "Travel Charger", "sellingPrice": "5.5" },
+    { "name": "CR CH-35 MICRO", "category": "Travel Charger", "sellingPrice": "10.0" },
+    { "name": "CR CH-36 SWIFT MICRO", "category": "Travel Charger", "sellingPrice": "13.0" },
+    { "name": "CR CH-36 SWIFT TYPE-C", "category": "Travel Charger", "sellingPrice": "14.0" },
+    { "name": "CR CH-38 ZING MICRO", "category": "Travel Charger", "sellingPrice": "15.0" },
+    { "name": "CR CH-38 ZING TYPE-C", "category": "Travel Charger", "sellingPrice": "16.0" },
+    { "name": "CR CH-38 NEO-17 MICRO", "category": "Travel Charger", "sellingPrice": "15.0" },
+    { "name": "CR CH-38 NEO-17 TYPE-C", "category": "Travel Charger", "sellingPrice": "16.0" },
+    { "name": "CR CH-65 MICRO", "category": "Travel Charger", "sellingPrice": "6.0" },
+    { "name": "CR CH-70 NEWTO TYPE-C", "category": "Travel Charger", "sellingPrice": "22.5" },
+    { "name": "CR CH-72 TYPE-C", "category": "Travel Charger", "sellingPrice": "32.0" },
+    { "name": "CR CH-74 TYPE-C", "category": "Travel Charger", "sellingPrice": "40.0" },
+    { "name": "CR CH-75 FLEXIMO TYPE-C", "category": "Travel Charger", "sellingPrice": "36.0" },
+    { "name": "CR CH-80 TYPE-C", "category": "Travel Charger", "sellingPrice": "37.0" },
+    { "name": "CR CH-82 C2C", "category": "Travel Charger", "sellingPrice": "29.0" },
+    { "name": "CR CH-82 C21", "category": "Travel Charger", "sellingPrice": "31.0" },
+    { "name": "CR CH-85 TYPE-C TURBO FLASH", "category": "Travel Charger", "sellingPrice": "26.0" },
+    { "name": "CR CH-95 JIO", "category": "Travel Charger", "sellingPrice": "5.0" },
+    { "name": "CH-101", "category": "Travel Charger", "sellingPrice": "5.0" },
+    { "name": "CH-105 TYPE-C", "category": "Travel Charger", "sellingPrice": "5.5" },
 
-  { "name": "CR CC-55 (38W PD) USB 18W", "category": "Car Charger", "sellingPrice": "27.0" },
-  { "name": "CR CC-56 (4IN1 2USB) (3.4A) W", "category": "Car Charger", "sellingPrice": "19.0" },
-  { "name": "CR CC-57 (2USB 3.4A) (6M-W)", "category": "Car Charger", "sellingPrice": "15.5" },
-  { "name": "CR CC-50 (2.4A-12W)", "category": "Car Charger", "sellingPrice": "13.5" },
-  { "name": "CR CC-51 (3.4A-17W)", "category": "Car Charger", "sellingPrice": "15.0" },
-  { "name": "CR CC-53 (3.4A (6M-W)", "category": "Car Charger", "sellingPrice": "19.0" },
-  { "name": "CR CC-54", "category": "Car Charger", "sellingPrice": "14.5" },
-  { "name": "CR CC-57 (TYPE-C)", "category": "Car Charger", "sellingPrice": "16.5" },
-  { "name": "CR CC-59", "category": "Car Charger", "sellingPrice": "23.0" },
-  { "name": "CR CC-63", "category": "Car Charger", "sellingPrice": "11.5" },
-  { "name": "CR CC-64", "category": "Car Charger", "sellingPrice": "12.5" },
-  { "name": "CR CC-68", "category": "Car Charger", "sellingPrice": "28.0" },
-  { "name": "CR CC-70", "category": "Car Charger", "sellingPrice": "29.0" },
-  { "name": "CR CC-73 TYPE-C", "category": "Car Charger", "sellingPrice": "18.5" },
-  { "name": "CR CC-73 V8", "category": "Car Charger", "sellingPrice": "17.5" },
-  { "name": "CR CC-76 TYPE-C", "category": "Car Charger", "sellingPrice": "30.0" },
-  { "name": "CR CC-78 C2C", "category": "Car Charger", "sellingPrice": "34.0" },
-  { "name": "CR CC-80", "category": "Car Charger", "sellingPrice": "30.0" },
-  { "name": "CR DC-10 (5IN1) (1-YEAR)", "category": "Car Charger", "sellingPrice": "11.0" },
+    { "name": "CR CC-55 (38W PD) USB 18W", "category": "Car Charger", "sellingPrice": "27.0" },
+    { "name": "CR CC-56 (4IN1 2USB) (3.4A) W", "category": "Car Charger", "sellingPrice": "19.0" },
+    { "name": "CR CC-57 (2USB 3.4A) (6M-W)", "category": "Car Charger", "sellingPrice": "15.5" },
+    { "name": "CR CC-50 (2.4A-12W)", "category": "Car Charger", "sellingPrice": "13.5" },
+    { "name": "CR CC-51 (3.4A-17W)", "category": "Car Charger", "sellingPrice": "15.0" },
+    { "name": "CR CC-53 (3.4A (6M-W)", "category": "Car Charger", "sellingPrice": "19.0" },
+    { "name": "CR CC-54", "category": "Car Charger", "sellingPrice": "14.5" },
+    { "name": "CR CC-57 (TYPE-C)", "category": "Car Charger", "sellingPrice": "16.5" },
+    { "name": "CR CC-59", "category": "Car Charger", "sellingPrice": "23.0" },
+    { "name": "CR CC-63", "category": "Car Charger", "sellingPrice": "11.5" },
+    { "name": "CR CC-64", "category": "Car Charger", "sellingPrice": "12.5" },
+    { "name": "CR CC-68", "category": "Car Charger", "sellingPrice": "28.0" },
+    { "name": "CR CC-70", "category": "Car Charger", "sellingPrice": "29.0" },
+    { "name": "CR CC-73 TYPE-C", "category": "Car Charger", "sellingPrice": "18.5" },
+    { "name": "CR CC-73 V8", "category": "Car Charger", "sellingPrice": "17.5" },
+    { "name": "CR CC-76 TYPE-C", "category": "Car Charger", "sellingPrice": "30.0" },
+    { "name": "CR CC-78 C2C", "category": "Car Charger", "sellingPrice": "34.0" },
+    { "name": "CR CC-80", "category": "Car Charger", "sellingPrice": "30.0" },
+    { "name": "CR DC-10 (5IN1) (1-YEAR)", "category": "Car Charger", "sellingPrice": "11.0" },
 
-  { "name": "CR CC-67 (3.4A-17W)", "category": "Car Adapter", "sellingPrice": "9.5" },
+    { "name": "CR CC-67 (3.4A-17W)", "category": "Car Adapter", "sellingPrice": "9.5" },
 
-  { "name": "AX-1", "category": "AUX Cable", "sellingPrice": "1.7" },
-  { "name": "AX-3", "category": "AUX Cable", "sellingPrice": "2.5" },
-  { "name": "AX-5", "category": "AUX Cable", "sellingPrice": "4.0" },
-  { "name": "AC-02", "category": "AUX Cable", "sellingPrice": "4.6" },
-  { "name": "AC-10", "category": "AUX Cable", "sellingPrice": "5.0" },
-  { "name": "AC-11", "category": "AUX Cable", "sellingPrice": "4.5" },
-  { "name": "AC-12", "category": "AUX Cable", "sellingPrice": "5.5" },
-  { "name": "C2A", "category": "AUX Cable", "sellingPrice": "10.5" },
-  { "name": "12A", "category": "AUX Cable", "sellingPrice": "12.0" },
+    { "name": "AX-1", "category": "AUX Cable", "sellingPrice": "1.7" },
+    { "name": "AX-3", "category": "AUX Cable", "sellingPrice": "2.5" },
+    { "name": "AX-5", "category": "AUX Cable", "sellingPrice": "4.0" },
+    { "name": "AC-02", "category": "AUX Cable", "sellingPrice": "4.6" },
+    { "name": "AC-10", "category": "AUX Cable", "sellingPrice": "5.0" },
+    { "name": "AC-11", "category": "AUX Cable", "sellingPrice": "4.5" },
+    { "name": "AC-12", "category": "AUX Cable", "sellingPrice": "5.5" },
+    { "name": "C2A", "category": "AUX Cable", "sellingPrice": "10.5" },
+    { "name": "12A", "category": "AUX Cable", "sellingPrice": "12.0" },
 
-  { "name": "CR C-10 TYPE-C", "category": "OTG/Converter", "sellingPrice": "2.0" },
-  { "name": "CR I-10 IPH-5G", "category": "OTG/Converter", "sellingPrice": "2.2" },
-  { "name": "CR OT-01 TYPE-C", "category": "OTG/Converter", "sellingPrice": "28" },
-  { "name": "CR OT-01 MICRO", "category": "OTG/Converter", "sellingPrice": "2.0" },
-  { "name": "OT-04 MICRO", "category": "OTG/Converter", "sellingPrice": "1.5" },
-  { "name": "OT-04 TYPE-C", "category": "OTG/Converter", "sellingPrice": "1.6" },
-  { "name": "OT-05 TYPE-C", "category": "OTG/Converter", "sellingPrice": "18" },
-  { "name": "CR OT-22 TYPE-C", "category": "OTG/Converter", "sellingPrice": "3.3" },
-  { "name": "OT-25", "category": "OTG/Converter", "sellingPrice": "5.6" },
-  { "name": "OT-30", "category": "OTG/Converter", "sellingPrice": "16.0" },
-  { "name": "OT-66", "category": "OTG/Converter", "sellingPrice": "8.5" },
-  { "name": "CR OT-2.0 MICRO (BOX)", "category": "OTG/Converter", "sellingPrice": "2.0" },
-  { "name": "OT-40", "category": "OTG/Converter", "sellingPrice": "17.0" },
-  { "name": "CM-01", "category": "OTG/Converter", "sellingPrice": "2.2" },
-  { "name": "CI-02", "category": "OTG/Converter", "sellingPrice": "2.6" },
-  { "name": "IC-03", "category": "OTG/Converter", "sellingPrice": "3.0" },
-  { "name": "CR HC-100 TYPE-C JACK", "category": "OTG/Converter", "sellingPrice": "9.0" },
-  { "name": "CR HC-111 TYPE-C JACK", "category": "OTG/Converter", "sellingPrice": "3.8" },
-  { "name": "CR CH-222 TYPE-C JACK", "category": "OTG/Converter", "sellingPrice": "6.0" },
-  { "name": "CR HC-333 LIGHTNING JACK", "category": "OTG/Converter", "sellingPrice": "9.0" },
+    { "name": "CR C-10 TYPE-C", "category": "OTG/Converter", "sellingPrice": "2.0" },
+    { "name": "CR I-10 IPH-5G", "category": "OTG/Converter", "sellingPrice": "2.2" },
+    { "name": "CR OT-01 TYPE-C", "category": "OTG/Converter", "sellingPrice": "28" },
+    { "name": "CR OT-01 MICRO", "category": "OTG/Converter", "sellingPrice": "2.0" },
+    { "name": "OT-04 MICRO", "category": "OTG/Converter", "sellingPrice": "1.5" },
+    { "name": "OT-04 TYPE-C", "category": "OTG/Converter", "sellingPrice": "1.6" },
+    { "name": "OT-05 TYPE-C", "category": "OTG/Converter", "sellingPrice": "18" },
+    { "name": "CR OT-22 TYPE-C", "category": "OTG/Converter", "sellingPrice": "3.3" },
+    { "name": "OT-25", "category": "OTG/Converter", "sellingPrice": "5.6" },
+    { "name": "OT-30", "category": "OTG/Converter", "sellingPrice": "16.0" },
+    { "name": "OT-66", "category": "OTG/Converter", "sellingPrice": "8.5" },
+    { "name": "CR OT-2.0 MICRO (BOX)", "category": "OTG/Converter", "sellingPrice": "2.0" },
+    { "name": "OT-40", "category": "OTG/Converter", "sellingPrice": "17.0" },
+    { "name": "CM-01", "category": "OTG/Converter", "sellingPrice": "2.2" },
+    { "name": "CI-02", "category": "OTG/Converter", "sellingPrice": "2.6" },
+    { "name": "IC-03", "category": "OTG/Converter", "sellingPrice": "3.0" },
+    { "name": "CR HC-100 TYPE-C JACK", "category": "OTG/Converter", "sellingPrice": "9.0" },
+    { "name": "CR HC-111 TYPE-C JACK", "category": "OTG/Converter", "sellingPrice": "3.8" },
+    { "name": "CR CH-222 TYPE-C JACK", "category": "OTG/Converter", "sellingPrice": "6.0" },
+    { "name": "CR HC-333 LIGHTNING JACK", "category": "OTG/Converter", "sellingPrice": "9.0" },
 
-  { "name": "TF CARD READER", "category": "Card Reader", "sellingPrice": "1.3" },
-  { "name": "CR-555", "category": "Card Reader", "sellingPrice": "3.8" },
+    { "name": "TF CARD READER", "category": "Card Reader", "sellingPrice": "1.3" },
+    { "name": "CR-555", "category": "Card Reader", "sellingPrice": "3.8" },
 
-  { "name": "R-1 OZ", "category": "Car Receiver", "sellingPrice": "9.5" },
-  { "name": "R-1 RAY", "category": "Car Receiver", "sellingPrice": "10.0" },
-  { "name": "R1 LINK", "category": "Car Receiver", "sellingPrice": "9.5" },
-  { "name": "R1 SIGNAL", "category": "Car Receiver", "sellingPrice": "10.0" },
-  { "name": "R1 TIEUP", "category": "Car Receiver", "sellingPrice": "8.5" },
+    { "name": "R-1 OZ", "category": "Car Receiver", "sellingPrice": "9.5" },
+    { "name": "R-1 RAY", "category": "Car Receiver", "sellingPrice": "10.0" },
+    { "name": "R1 LINK", "category": "Car Receiver", "sellingPrice": "9.5" },
+    { "name": "R1 SIGNAL", "category": "Car Receiver", "sellingPrice": "10.0" },
+    { "name": "R1 TIEUP", "category": "Car Receiver", "sellingPrice": "8.5" },
 
-  { "name": "P08", "category": "Power Bank", "sellingPrice": "52.5" },
-  { "name": "P10", "category": "Power Bank", "sellingPrice": "86.0" },
-  { "name": "P11", "category": "Power Bank", "sellingPrice": "55.0" },
-  { "name": "P12", "category": "Power Bank", "sellingPrice": "64.0" },
-  { "name": "P13", "category": "Power Bank", "sellingPrice": "129.0" },
-  { "name": "P14", "category": "Power Bank", "sellingPrice": "126.0" },
-  { "name": "P15 Go-charge", "category": "Power Bank", "sellingPrice": "165.0" },
-  { "name": "P15", "category": "Power Bank", "sellingPrice": "59.0" },
-  { "name": "P16", "category": "Power Bank", "sellingPrice": "74.0" },
-  { "name": "P18", "category": "Power Bank", "sellingPrice": "68.0" },
-  { "name": "P19 Carbon", "category": "Power Bank", "sellingPrice": "110.0" },
-  { "name": "P20", "category": "Power Bank", "sellingPrice": "133.0" },
-  { "name": "P21", "category": "Power Bank", "sellingPrice": "72.0" },
-  { "name": "P22", "category": "Power Bank", "sellingPrice": "145.0" },
-  { "name": "P23", "category": "Power Bank", "sellingPrice": "136.0" },
-  { "name": "P24", "category": "Power Bank", "sellingPrice": "95.0" },
-  { "name": "P25 Roxx", "category": "Power Bank", "sellingPrice": "146.0" },
-  { "name": "P28", "category": "Power Bank", "sellingPrice": "100.0" },
-  { "name": "P30", "category": "Power Bank", "sellingPrice": "160.0" },
+    { "name": "P08", "category": "Power Bank", "sellingPrice": "52.5" },
+    { "name": "P10", "category": "Power Bank", "sellingPrice": "86.0" },
+    { "name": "P11", "category": "Power Bank", "sellingPrice": "55.0" },
+    { "name": "P12", "category": "Power Bank", "sellingPrice": "64.0" },
+    { "name": "P13", "category": "Power Bank", "sellingPrice": "129.0" },
+    { "name": "P14", "category": "Power Bank", "sellingPrice": "126.0" },
+    { "name": "P15 Go-charge", "category": "Power Bank", "sellingPrice": "165.0" },
+    { "name": "P15", "category": "Power Bank", "sellingPrice": "59.0" },
+    { "name": "P16", "category": "Power Bank", "sellingPrice": "74.0" },
+    { "name": "P18", "category": "Power Bank", "sellingPrice": "68.0" },
+    { "name": "P19 Carbon", "category": "Power Bank", "sellingPrice": "110.0" },
+    { "name": "P20", "category": "Power Bank", "sellingPrice": "133.0" },
+    { "name": "P21", "category": "Power Bank", "sellingPrice": "72.0" },
+    { "name": "P22", "category": "Power Bank", "sellingPrice": "145.0" },
+    { "name": "P23", "category": "Power Bank", "sellingPrice": "136.0" },
+    { "name": "P24", "category": "Power Bank", "sellingPrice": "95.0" },
+    { "name": "P25 Roxx", "category": "Power Bank", "sellingPrice": "146.0" },
+    { "name": "P28", "category": "Power Bank", "sellingPrice": "100.0" },
+    { "name": "P30", "category": "Power Bank", "sellingPrice": "160.0" },
 
-  { "name": "CR ST-11", "category": "Mobile Stand", "sellingPrice": "18.0" },
-  { "name": "CR ST-22", "category": "Mobile Stand", "sellingPrice": "18.0" },
-  { "name": "CR ST-221", "category": "Mobile Stand", "sellingPrice": "20.0" },
-  { "name": "CR ST-44", "category": "Mobile Stand", "sellingPrice": "16.0" },
-  { "name": "CR ST-55", "category": "Mobile Stand", "sellingPrice": "17.0" },
-  { "name": "CR ST-88", "category": "Mobile Stand", "sellingPrice": "16.0" },
-  { "name": "CR ST-101", "category": "Mobile Stand", "sellingPrice": "22.0" },
-  { "name": "CR ST-102", "category": "Mobile Stand", "sellingPrice": "9.0" },
-  { "name": "CR ST-103", "category": "Mobile Stand", "sellingPrice": "19.5" },
-  { "name": "CR ST-12", "category": "Mobile Stand", "sellingPrice": "13.5" },
-  { "name": "CR ST-15", "category": "Mobile Stand", "sellingPrice": "14.0" },
-  { "name": "CR ST-30", "category": "Mobile Stand", "sellingPrice": "8.5" },
-  { "name": "CR ST-33", "category": "Mobile Stand", "sellingPrice": "16.0" },
-  { "name": "CR ST-331", "category": "Mobile Stand", "sellingPrice": "22.0" },
-  { "name": "CR ST-441", "category": "Mobile Stand", "sellingPrice": "17.0" },
-  { "name": "CR ST-66", "category": "Mobile Stand", "sellingPrice": "7.0" },
-  { "name": "CR ST-99", "category": "Mobile Stand", "sellingPrice": "16.0" },
-  { "name": "CR ST-443", "category": "Mobile Stand", "sellingPrice": "17.0" },
-  { "name": "CR ST-442", "category": "Mobile Stand", "sellingPrice": "25.0" },
-  { "name": "CR ST-445", "category": "Mobile Stand", "sellingPrice": "24.0" },
-  { "name": "CR ST-446", "category": "Mobile Stand", "sellingPrice": "23.0" },
-  { "name": "CR ST-447", "category": "Mobile Stand", "sellingPrice": "18.0" },
-  { "name": "CR ST-448", "category": "Mobile Stand", "sellingPrice": "22.0" },
-  { "name": "CR ST-444", "category": "Mobile Stand", "sellingPrice": "11.5" },
-  { "name": "CR ST-449", "category": "Mobile Stand", "sellingPrice": "18.0" },
-  { "name": "SNAPPER (SELFIE STAND)", "category": "Mobile Stand", "sellingPrice": "60.0" },
-  { "name": "SMART STICK (SELEFIE STAND)", "category": "Mobile Stand", "sellingPrice": "170.0" },
-  { "name": "TRAVEL STICK (SELEFIE STAND)", "category": "Mobile Stand", "sellingPrice": "34.0" },
-  { "name": "POCKET STICK (SELEFIE STAND)", "category": "Mobile Stand", "sellingPrice": "23.0" },
+    { "name": "CR ST-11", "category": "Mobile Stand", "sellingPrice": "18.0" },
+    { "name": "CR ST-22", "category": "Mobile Stand", "sellingPrice": "18.0" },
+    { "name": "CR ST-221", "category": "Mobile Stand", "sellingPrice": "20.0" },
+    { "name": "CR ST-44", "category": "Mobile Stand", "sellingPrice": "16.0" },
+    { "name": "CR ST-55", "category": "Mobile Stand", "sellingPrice": "17.0" },
+    { "name": "CR ST-88", "category": "Mobile Stand", "sellingPrice": "16.0" },
+    { "name": "CR ST-101", "category": "Mobile Stand", "sellingPrice": "22.0" },
+    { "name": "CR ST-102", "category": "Mobile Stand", "sellingPrice": "9.0" },
+    { "name": "CR ST-103", "category": "Mobile Stand", "sellingPrice": "19.5" },
+    { "name": "CR ST-12", "category": "Mobile Stand", "sellingPrice": "13.5" },
+    { "name": "CR ST-15", "category": "Mobile Stand", "sellingPrice": "14.0" },
+    { "name": "CR ST-30", "category": "Mobile Stand", "sellingPrice": "8.5" },
+    { "name": "CR ST-33", "category": "Mobile Stand", "sellingPrice": "16.0" },
+    { "name": "CR ST-331", "category": "Mobile Stand", "sellingPrice": "22.0" },
+    { "name": "CR ST-441", "category": "Mobile Stand", "sellingPrice": "17.0" },
+    { "name": "CR ST-66", "category": "Mobile Stand", "sellingPrice": "7.0" },
+    { "name": "CR ST-99", "category": "Mobile Stand", "sellingPrice": "16.0" },
+    { "name": "CR ST-443", "category": "Mobile Stand", "sellingPrice": "17.0" },
+    { "name": "CR ST-442", "category": "Mobile Stand", "sellingPrice": "25.0" },
+    { "name": "CR ST-445", "category": "Mobile Stand", "sellingPrice": "24.0" },
+    { "name": "CR ST-446", "category": "Mobile Stand", "sellingPrice": "23.0" },
+    { "name": "CR ST-447", "category": "Mobile Stand", "sellingPrice": "18.0" },
+    { "name": "CR ST-448", "category": "Mobile Stand", "sellingPrice": "22.0" },
+    { "name": "CR ST-444", "category": "Mobile Stand", "sellingPrice": "11.5" },
+    { "name": "CR ST-449", "category": "Mobile Stand", "sellingPrice": "18.0" },
+    { "name": "SNAPPER (SELFIE STAND)", "category": "Mobile Stand", "sellingPrice": "60.0" },
+    { "name": "SMART STICK (SELEFIE STAND)", "category": "Mobile Stand", "sellingPrice": "170.0" },
+    { "name": "TRAVEL STICK (SELEFIE STAND)", "category": "Mobile Stand", "sellingPrice": "34.0" },
+    { "name": "POCKET STICK (SELEFIE STAND)", "category": "Mobile Stand", "sellingPrice": "23.0" },
 
-  { "name": "NB10 V-PRO", "category": "Microphone", "sellingPrice": "33.0" },
-  { "name": "NB-1 VOICEPRO", "category": "Microphone", "sellingPrice": "110.0" },
-  { "name": "NB-2 PODCAST", "category": "Microphone", "sellingPrice": "36.0" },
-  { "name": "NB-2 CLERCAST", "category": "Microphone", "sellingPrice": "102.0" },
+    { "name": "NB10 V-PRO", "category": "Microphone", "sellingPrice": "33.0" },
+    { "name": "NB-1 VOICEPRO", "category": "Microphone", "sellingPrice": "110.0" },
+    { "name": "NB-2 PODCAST", "category": "Microphone", "sellingPrice": "36.0" },
+    { "name": "NB-2 CLERCAST", "category": "Microphone", "sellingPrice": "102.0" },
 
-  { "name": "JUNCTION", "category": "Power Socket", "sellingPrice": "54.0" },
-  { "name": "POWER HOUSE", "category": "Power Socket", "sellingPrice": "97.0" },
+    { "name": "JUNCTION", "category": "Power Socket", "sellingPrice": "54.0" },
+    { "name": "POWER HOUSE", "category": "Power Socket", "sellingPrice": "97.0" },
 
-  { "name": "WH-1 NOVA", "category": "Headphone", "sellingPrice": "53.0" },
-  { "name": "WH-1 CLOUDPHONE", "category": "Headphone", "sellingPrice": "60.0" },
-  { "name": "WH-3 CLAP", "category": "Headphone", "sellingPrice": "5.00" },
-  { "name": "WH-4 AURATONE", "category": "Headphone", "sellingPrice": "6.40" },
-  { "name": "WH-8 LOOP", "category": "Headphone", "sellingPrice": "5.00" },
-  { "name": "WH-9 HEADLINE", "category": "Headphone", "sellingPrice": "60.0" }
-
+    { "name": "WH-1 NOVA", "category": "Headphone", "sellingPrice": "53.0" },
+    { "name": "WH-1 CLOUDPHONE", "category": "Headphone", "sellingPrice": "60.0" },
+    { "name": "WH-3 CLAP", "category": "Headphone", "sellingPrice": "5.00" },
+    { "name": "WH-4 AURATONE", "category": "Headphone", "sellingPrice": "6.40" },
+    { "name": "WH-8 LOOP", "category": "Headphone", "sellingPrice": "5.00" },
+    { "name": "WH-9 HEADLINE", "category": "Headphone", "sellingPrice": "60.0" }
   ]
   </script>
 
